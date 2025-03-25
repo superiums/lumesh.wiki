@@ -27,11 +27,12 @@
 - **宏**：
   ```bash
   let macro = x ~> x + 1;
-  echo macro(3)  # 预期输出：4
+  macro(3)  # 预期输出：4
+  macro 3   # 也可以
   ```
 - **柯里化函数**：
-# TODO ?
-
+> TODO ?
+> 不知道如何使用。
 
 #### 3. **流程控制**
 - **条件嵌套**：
@@ -129,9 +130,9 @@
   # 每小时执行一次
   let tmp_files = fs@ls "/tmp";
   for file in tmp_files {
-#    if (time@now() - fs@mtime file > 3600) {
-#      fs@rm file;
-#    }
+     #    if (time@now() - fs@mtime file > 3600) {
+     #      fs@rm file;
+     #    }
     echo file
   }
   ```
