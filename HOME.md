@@ -18,9 +18,9 @@ __a lighting shell__
 
 ### interactive
 - auto complete
- + with executable cmds
- + with path
- + with history
+> + complete with executable cmds
+> + complete with path
+> + complete with history
 
 | ![complete](assets/complete-cmd.png) | ![complete](assets/complete-path.png) |
 |------------------------|------------------------|
@@ -31,19 +31,24 @@ __a lighting shell__
 |------------------------|------------------------|
 
 - error hint
+detailed error error hint. as shown above.
 
 ### performance
 
  * memery usage
-![mem_lume](assets/mem_lume.png)
-![mem_bash](assets/mem_bash.png)
-![mem_fish](assets/mem_fish.png)
+
+ | ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
+ | ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
+|------------------------|------------------------|
+
 
  * loop test
-![time_lume](assets/time_lume.png)
-![time_bash](assets/time_bash.png)
-![time_dash](assets/time_dash.png)
 
+ | ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
+ | ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
+|------------------------|------------------------|
+
+_fish was unable to finish 1,000,000 times circle._
 
 ### syntax
 
