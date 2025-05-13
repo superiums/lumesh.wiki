@@ -1,5 +1,5 @@
 # Lumesh 中文 wiki
-# [wiki in English,click here](HOME.md)
+# [wiki in English, click here](HOME.md)
 
 __a lighting shell__
 
@@ -12,6 +12,9 @@ __a lighting shell__
 ![logo](assets/lumesh.png)
 
 ## 快速概览
+
+### 语法高亮
+![highlight](assets/highlight.png)
 
 ### 交互
 - 自动补全
@@ -29,6 +32,19 @@ __a lighting shell__
 |------------------------|------------------------|
 
 - 细致的错误提示
+
+
+### 性能
+
+ * memery usage
+![mem_lume](assets/mem_lume.png)
+![mem_bash](assets/mem_bash.png)
+![mem_fish](assets/mem_fish.png)
+
+ * loop test
+![time_lume](assets/time_lume.png)
+![time_bash](assets/time_bash.png)
+![time_dash](assets/time_dash.png)
 
 ### 语法
 
@@ -74,8 +90,8 @@ arr[-1:]      # → True（切片支持负数索引）
 let dict = {name: "Alice", age: 30}
 
 # 基础访问
-dict@name
 dict.name
+dict[name]
 ```
 
 - if条件语句

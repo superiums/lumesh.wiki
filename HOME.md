@@ -13,6 +13,9 @@ __a lighting shell__
 
 ## Take a glance
 
+### highlight
+![highlight](assets/highlight.png)
+
 ### interactive
 - auto complete
  + with executable cmds
@@ -28,6 +31,19 @@ __a lighting shell__
 |------------------------|------------------------|
 
 - error hint
+
+### performance
+
+ * memery usage
+![mem_lume](assets/mem_lume.png)
+![mem_bash](assets/mem_bash.png)
+![mem_fish](assets/mem_fish.png)
+
+ * loop test
+![time_lume](assets/time_lume.png)
+![time_bash](assets/time_bash.png)
+![time_dash](assets/time_dash.png)
+
 
 ### syntax
 
@@ -73,7 +89,7 @@ arr[-1:]      # → True（support negative slice）
 let dict = {name: "Alice", age: 30}
 
 # index
-dict@name
+dict[name]
 dict.name
 ```
 

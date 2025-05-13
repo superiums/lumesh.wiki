@@ -1,284 +1,305 @@
-**Lumesh Shell Syntax Manual**
+# Lumesh Shell Syntax Manual
 
 ---
 
-## I. Basic Syntax Structure
+## 1. Basic Syntax Structure
 
-1. **Variable Declaration and Assignment**
-   - **Declare Variables**: Use the `let` keyword, supporting multiple variable declarations.
-     ```bash
-     let x = 10                 # Single variable
-     let a, b = 1, "hello"      # Multiple variables with separate assignments (the number of expressions on the right must match)
-     let a, b, c = 1            # Multiple variables with a unified assignment
-     let a = b = 1              # Multiple variables with a unified assignment
-     ```
+### 1. Variable Declaration and Assignment
+- **Variable Declaration**: Use `let` keyword, supports multiple variables declaration. Types are automatically assigned based on values.
+  ```bash
+  let x = 10                 # Single variable
+  let a, b = 1, "hello"      # Multiple variables with individual values (right side expressions must match)
+  let a, b, c = 1            # Multiple variables with same value
+  let a = b = 1              # Chained assignment
+  ```
 
-     Using `let`, create an alias:
-     ```bash
-     let cat = bat
-     ```
+- **Assignment Operators**:
+  - `=`: Normal assignment.
+  - `:=`: Lazy assignment (stores expression as reference).
+  ```bash
+  x := 2 + 3  # Lazy evaluation, stores expression instead of result
+  echo x      # Output: 2+3
+  eval x      # Output: 5
+  ```
+- **Delete Variable**: Use `del`.
+  ```bash
+  del x
+  ```
+- **Using Variables**: No need for $, directly use `echo a x`.
 
-     With `let`, you can define variables as strings, functions, macros, commands, and even custom operators:
-     ```bash
-     let _++ = x -> x + 1;
-     _++ 3
-     ```
-
-   - **Assignment Operators**:
-     - `=`: Standard assignment.
-     - `:=`: Delayed assignment (stores the expression as a reference).
-     ```bash
-     x := 2 + 3  # Delayed evaluation, storing the expression rather than the result
-     echo x      # Outputs the expression: 2+3
-     eval x      # Outputs the result: 5
-     ```
-   - **Delete Variable**: Use `del`.
-     ```bash
-     del x
-     ```
-   - **Using Variables**: No need for `$`, simply use `echo a x`.
-
-   **Edge Cases**:
-   - In strict mode (`-s`), variables must be initialized; otherwise, an error will occur.
-   - When declaring multiple variables, the number of expressions on the right must match the number of variables on the left or be a unified value; otherwise, a `SyntaxError` will be thrown.
-
-2. **Data Types**
-   - **Basic Types**:
-     | Type       | Example                     |
-     |------------|-----------------------------|
-     | Integer    | `42`, `-3`                  |
-     | Float      | `3.14`, `-0.5`              |
-     | String     | `"Hello\n"`, `'raw'`        |
-     | Boolean    | `True`, `False`             |
-     | List       | `[1, "a", True]`            |
-     | Map (Dict) | `{name: "Alice", age: 30}`  |
-     | `None`     | `None`                       |
-
-   - **Complex Types**:
-     | Type       | Example                     |
-     |------------|-----------------------------|
-     | Variable   | `x`                         |
-     | Function    | `fn add(x,y){return x+y}`  |
-     | Lambda     | `let add = x -> y -> x + y` |
-     | Built-in   | `math@floor`               |
-
-   - **String Rules**:
-     - Double quotes support escape sequences (e.g., `\n`), while single quotes are raw strings.
-
-     ```bash
-     let str = "Hello\nworld!"
-     let str2 = 'Hello world!'
-     ```
-
-   **Edge Cases**:
-   - In single-quoted strings, `\` is treated literally (e.g., `'Line\n'` outputs `Line\n`).
-
-3. **Scope Rules**
-   - Lambda and function definitions are treated as sub-environments.
-   - Sub-environments inherit parent environment variables without modifying the parent scope.
-
----
-
-## II. Operator Rules
-
-### 1. Operator Classification and Precedence
-
-**Precedence from highest to lowest** (lower numbers indicate higher precedence)
-
-| Precedence | Operator/Structure         | Example/Description         |
-|------------|-----------------------------|------------------------------|
-| 1          | Parentheses `()`            | `(a + b) * c`               |
-| 2          | Function calls, Lists `[]`  | `func arg`, `[1, 2]`        |
-| 3          | Unary operators `!`, `-`, `__..` | `!flag`, `-5`               |
-| 4          | Exponentiation `**`         | `2 ** 3`                    |
-| 5          | Multiplication/Division/Modulus `*`, `/`, `%`, `_*..` | `a * b % c`            |
-| 6          | Addition/Subtraction `+`, `-`, `_+..` | `a + b - c`            |
-| 7          | Comparison `==`, `!=`, `>` etc. | `a > b`                   |
-| 8          | Logical AND `&&`            | `cond1 && cond2`            |
-| 9          | Logical OR `||`             |                              |
-| 10         | Conditional operator `?:`    | `cond ? t : f`              |
-| 11         | Assignment `=`, `:=`        | `x = 5`, `let y := 10`      |
-| 12         | Pipe `|`                    | `ls | sort`                 |
-| 13         | Redirection `<<`, `>>`, `>>>` | `date >> /tmp/day.txt`     |
-
-### 2. Space Rules
-| Operator Type         | Requires Spaces?           | Example                    |
-|-----------------------|---------------------------|----------------------------|
-| Regular Operators      | In strict mode, spaces required on both sides | `a + b`, `x <= 10`       |
-|                       | In non-strict mode, spaces can be omitted | `a+b`, `x<=10`, `a=5`    |
-|                       | `-` and `/` exceptions    | `b-3` is a string, `3-b` is subtraction |
-| Single Character Operators | Spaces allowed (context must be clear) | `++x`, `arr@0`          |
-| Custom Operators       | Must start with an underscore and have spaces on both sides | `x _*+ y`, `a _?= b`    |
-
-**Custom Operators**
-- Custom operators start with `_` and can only contain symbols, not numbers or letters.
-- Custom unary operators start with `__`, e.g., `__+`, with precedence equal to unary operators.
-- Custom binary operators start with `_+`, e.g., `_+%`, with precedence equal to `+` and `-`.
-- Custom multiplication operators start with `_*`, e.g., `_*-`, with precedence equal to `*` and `/`.
+- **Check Variable Type**:
+  ```bash
+  let a = 10
+  type a                   # Integer
+  type a == "Integer"      # True
+  ```
 
 **Edge Cases**:
-- `x++y` is illegal, while `x + (++y)` is legal.
-- In non-strict mode, `b-3` is a string, while `3-b` is subtraction.
+<!-- - In strict mode (`-s`), variables must be initialized, otherwise error. -->
+- In multiple variables declaration, right side expressions must match left variables count or provide single value, otherwise throws `SyntaxError`.
+
+### 2. Data Types
+- **Basic Types**:
+  | Type       | Example                     |
+  |-----------|--------------------------|
+  | Integer     | `42`, `-3`               |
+  | Float       | `3.14`, `-0.5`           |
+  | String      | `"Hello\n"`, `'raw'`      |
+  | Boolean     | `True`, `False`           |
+  | List        | `[1, "a", True]`          |
+  | Mapping (Dictionary) | `{name: "Alice", age: 30}`|
+  | `None`      | `None`                    |
+
+- **Complex Types**:
+  | Type       | Example                     |
+  |-----------|--------------------------|
+  | Variable  | `x`                    |
+  | Function  | `fn add(x,y){return x+y}`    |
+  | Lambda    | `let add = (x,y) -> x + y`  |
+  | Builtin   | `math@floor`  |
+
+- **String Rules**:
+  - Double quotes support escape sequences (e.g., `\n`), single quotes are raw strings.
+
+  ```bash
+  let str = "Hello\nworld!"   # Outputs two lines, no visible \n
+  let str2 = 'Hello\nworld!'  # Outputs one line, literal includes \n
+  ```
+
+**Edge Cases**:
+- Backslashes in single quotes are treated literally (e.g., `'Line\n'` outputs `Line\n`)
+- Undefined escape sequences throw errors:
+  ```bash
+  echo "Hello\_"
+
+  [PARSE FAILED] syntax error: invalid string escape sequence `\_`
+        |
+      1 | echo "Hello\_"
+        |
+  ```
+
+### 3. Scope Rules
+- lambda and function create child environment scope
+- Child scope inherits parent variables but won't modify parent scope
 
 ---
+
+## 2. Operator Rules
+
+### 1. Operator Categories and Precedence
+**From highest to lowest precedence** (Smaller number means higher priority)
+
+| Precedence | Operator/Structure              | Example/Description                  |
+| --- | ------------------- | ---------------------- |
+| 1   | Parentheses `()`             | `(a + b) * c`          |
+| 2   | Function call, List `[]`        | `func(arg)`, `[1, 2]`   |
+| 3   | Unary operators `!`, `-`, `__..`  | `!flag`, `-5`          |
+| 4   | Power operator `^`            | `2 ^ 3`               |
+| 5   | Multiplication/division/modulus `*`, `/`, `%`, `_*..` | `a * b % c`            |
+| 6   | Addition/subtraction `+`, `-`, `_+..` | `a + b - c`            |
+| 7   | Comparison `==`, `!=`, `>` etc | `a > b`                |
+| 8   | Logical AND `&&`            | `cond1 && cond2`       |
+| 9   | Logical OR `||`             |                        |
+| 10  | Ternary operator `? :`      | `cond ? t : f`         |
+| 11  | Assignment `=`, `:=`      | `x = 5`, `let y := 10` |
+| 12  | Pipeline `|`               | `ls | sort`               |
+|     | Redirection `<<` `>>` `>>>` | `date >> /tmp/day.txt`      |
+
+Pipeline and redirection have same precedence, logical operators have higher precedence than pipeline/redirection.
+
+### 2. Spacing Rules
+| Operator Type         | Spacing Requirement                | Example                    |
+|-------------------|---------------------------|-------------------------|
+| Regular operators   | Should have spaces on both sides   | `a + b` `x <= 10`       |
+|                   | Non-strict mode allows no space for some symbols  | `a+b` `x<=10` `a=5`      |
+|                   | `-` and `/` should have spaces    | `b-3` becomes string, `3-b` subtraction |
+| Custom operators    | Must start with `_` and have spaces | `x _*+ y` `a _?= b`     |
+|                   | Postfix operators must start with `__` and have spaces | `x __*+`     |
+| Prefix operators    | Space before or start of line, no space after | `!x`  `-7`                 |
+| Infix operators     | No space before/after | `dict.key`   `1..9`      |
+| Postfix operators   | No space before/after | `func(a)`   `array[i]`      |
+|                     | May be deprecated in future, not recommended | `a++`   `a--`      |
+
+For increment, use `a += 1` instead of `a++`
+`--` is typically used for shell arguments
+
+**Custom Operators**:
+- Custom operators start with `_`, can only contain symbols, not numbers or letters
+- Custom unary operators start with `__`, e.g., `__+`, same precedence as unary operators, only for postfix
+- Custom +-level operators start with `_+%`, e.g., `_+%`, same precedence as `+` `-`
+- Custom *-level operators start with `_*`, e.g., `_*-`, same precedence as `*` `/`
+
+```bash
+let __++ = x -> x + 1;
+3 __++
+```
+
+**Edge Case**:
+- `x++y` invalid, `x+++y` valid
 
 ### 3. Implicit Type Conversion
+Numeric operations automatically convert to higher precision type.
+When operating different types, always try to convert to first operand's type.
+
 ```bash
 # Non-strict mode
-3 + "5"    # → "35" (automatically converts to string)
-"10" * 2   # → 20
-
-# Strict mode (enabled with -s)
-3 + "5"    # → TypeError: cannot add string and number
-"10" * 2   # → "1010"
+3 + "5"                        # → 8 (converted to integer)
+"10" + 2                       # → "102" (converted to string)
+"10" * 2                       # → "1010" (string repetition)
+[1,2,3] + 5                    # → [1,2,3,5]
+[2,3] - 2                      # → [3]
+{name:wang, age:18} - name     # → {age:18}
 ```
 
-### 4. Special Operation Behavior
+### 4. Special Operation Behaviors
 ```bash
-"5" + "3"  # → "53"
-"5" * 3    # → "555" (non-strict mode)
-5 / 2      # → 2 (integer division)
-5.0 / 2    # → 2.5
+5 / 2           # → 2 (integer division)
+5.0 / 2         # → 2.5
 ```
-_You can use `*` to repeat strings and lists multiple times, similar to Python usage._
+_You can use * for string repetition, similar to Python_
 `echo "+" * 3`
+
+_You can use * to multiply list elements with second operand_
 `[3,5,7] * 3`
 
-**Edge Cases**:
-- Division by zero will throw an error.
+**Edge Case**:
+- Division by zero throws error
 
-### 5. Pipe
-- `|` pipes to standard output.
-- `|>` pipes to the last parameter.
+### 5. Pipeline
+- `|` Smart pipeline: automatically reads from expression result or stdout, passes to next command's stdin or appends to function arguments
+- `|>` Pipeline to last argument of right-side function
+
+`cmd1 | cmd2 | ...`
 
 ### 6. Redirection
-- `<<` for reading.
-- `>>` for output.
-- `>>>` for appending output.
-
+- `<<` Read
+- `>>` Append output
+- `>>!` Overwrite output
 `1 + 2 >> result.txt`
+
+*Error redirection: Combine with error handling operators*
+See Error Handling section for details.
+
+| Redirection Type         | Lume                | Bash                    |
+|-------------------|---------------------------|-------------------------|
+| Standard output append    | cmd >> out.txt            | cmd  >> out.txt      |
+| Standard output overwrite | cmd >>! out.txt            | cmd  > out.txt      |
+| Error redirected to stdout |  cmd ?! >> out.log    | command 2>&1 >> out.log       |
+| Separate error output     |  cmd ?? >> out.log    | cmd 2>> out.log       |
+| Combine stdout and stderr |  cmd ?+ >> out.log    | cmd >> out.log 2>&1        |
 
 ---
 
-## III. Array and Dictionary Indexing
+## 3. Array and Dictionary Indexing
 
 ### 1. Array Operations
 ```bash
 let arr = [10, "a", True]
-
-# Basic Indexing
+let a = 0..100
+# Basic indexing
 arr@0
 arr.1
 arr[1]
 
 arr[0]       # → 10
-arr[-1]      # → True (supports negative indexing)
 
 # Slicing
-arr[1:3]     # → ["a", True] (left-inclusive, right-exclusive)
-arr[::2]     # → [10, True] (step of 2)
+arr[1:3]     # → ["a", True] (left-closed right-open)
+arr[::2]     # → [10, True] (step 2)
+arr[-1:]      # → True (negative indices supported)
 
-# Modify Element
-# arr[2] = 3.14 # → [10, "a", 3.14]
+# Nested access
+[1,24,5,[5,6,8]][3][1]     # Outputs 6
 ```
+
+**Edge Cases**:
+- Out-of-bound array index triggers `out of bounds` error
+- Negative indices supported for slicing
+- Indexing non-indexable object triggers:
+`[ERROR] type error: expected indexable type (list/dict/string), found symbol`
 
 ### 2. Dictionary Operations
 ```bash
 let dict = {name: "Alice", age: 30}
-let dict = {name="Alice", age=30}
 
-# Basic Access
+# Basic access
 dict@name
 dict.name
 # dict["name"]     # → "Alice"
 # dict.name        # → "Alice" (shorthand)
-
-# Dynamic Key Support
-# let key = "ag" + "e"
-# dict[$key]       # → 30
-
-# Nested Access
-# let data = {user: {profile: {id: 100}}}
-# data.user.profile.id # → 100
 ```
 
 **Edge Cases**:
-| Scenario                      | Behavior                       |
-|-------------------------------|--------------------------------|
-| Accessing a non-existent array index | Returns `None`                |
+| Scenario                          | Behavior                           |
+|------------------------------|--------------------------------|
+| Access non-existent array index | Triggers `[ERROR] key `x` not found in map` error            |
+| Index non-dictionary object   | Triggers `[ERROR] not valid index option` error  |
+| Index undefined symbol        | Returns string (filename operation is most common) |
 
 ---
 
-### 3. Chained Operations
-```bash
-let x = 5
-x += 3 * (2 ** 4)  # x = 5 + 48 = 53
-```
-
-### 4. Dynamic Indexing
-```bash
-["a", "b", "c"]@((1 + 1) % 3)  # → "c"
-```
-
-## IV. Statements
+## 4. Statements
 
 1. **Statement Blocks**
-   Represented with `{}`, can isolate variable scope.
+   Use `{}`. Typically for flow control.
 
-2. **Statement Groups**
-   Represented with parentheses for subcommands; subcommands do not create new processes and do not isolate variable scope.
+2. **Subcommand Groups**
+   Parentheses execute as subcommand, doesn't create new process or isolate variable scope.
    `echo (len [5,6])`
 
-3. **Statements**
-   Separated by `;` or `enter`.
-
-   - **Newline**: `;` or enter.
-
-   - **Continuation**: Use `\` + newline to write across lines.
+3. **Statement Separation**
+   Use `;` or `Enter` to separate:
+   - **Line Break**: `;` or newline
+   - **Line Continuation**: Use `\` + newline for multi-line:
    ```bash
-   let long_str = "Hello \
-                   World"  # Equivalent to "Hello World"
+   let long_expr = 3 \
+                + 5  # Equivalent to "3 + 5"
+
+   let long_str = "Hello
+                   World"  # Equivalent to "Hello\n World"
    ```
+Note: No need for line continuation inside quotes.
 
 ---
 
-## V. Control Structures
+## 5. Control Structures
 
 1. **Conditional Statements**
-   - **If Condition**
+   - **If Statement**
    Supports nesting:
    `if cond1 { ... } else if cond2 { ... } else { ... }`
 
-   Does not use the `then` keyword; code blocks are wrapped in `{}`.
-      ```bash
-      if True 1 else if False 2 else 3
+   No `then` keyword, code blocks use `{}`:
+   ```bash
+   if True {1} else {if False {2} else {3}}
 
-      if x > 10 {
-          print("Large")
-      } else if x == 10 {
-          print("Equal")
-      } else {
-          print("Small")
-      }
-      ```
+   if x > 10 {
+       print("Large")
+   } else if x == 10 {
+       print("Equal")
+   } else {
+       print("Small")
+   }
+   ```
 
    - **Match Statement**
-   Replaces the switch statement in bash.
-      ```bash
-      let x = "a"
-      match x {
-      "b" => echo "is letter",
-      _ => echo "is others"}
-      ```
+   Replaces bash switch:
+   ```bash
+   let x = "a"
+   match x {
+     "b" => echo "is letter",
+      _  => echo "is others"
+   }
+   ```
 
 2. **Loops**
-   - **For Loop**: Range uses `..` (left-inclusive, right-exclusive).
+   - **For Loop**:
      ```bash
      for i in 0..5 {    # Outputs 0,1,2,3,4
          print(i)
      }
 
-     for i in [1,5,8] { echo i }
+     for i in [1,5,8] { print i }
      ```
    - **While Loop**:
      ```bash
@@ -289,155 +310,265 @@ x += 3 * (2 ** 4)  # x = 5 + 48 = 53
      }
      ```
 
-   **Edge Cases**:
-   - The end value of `to` is not included in the iteration range.
+3. **Statement Expressions**
+   - Control statements can also act as expressions:
+   ```bash
+   let a = if b>0 {5} else {-5}
+   ```
+
+   - Ternary Expression
+   ```bash
+   a = c>0 ? t : f
+   ```
+   Supports nesting.
+
+   - Range Expression
+   Use `..` with no space around, supports variable expansion:
+   ```bash
+   0..10
+   # Equivalent to
+   [0,1,2,3,4,5,6,7,8,9]
+   # Equivalent to
+   let a=0
+   let b=10
+   a..b
+   ```
 
 ---
 
-## VI. Functions
+## 6. Functions
 
 1. **Function Definition**
-   - Defined using `fn`, supports default parameters, and supports `return`.
+   - Use `fn` keyword, supports *default parameters* and *rest parameter collection*:
    ```bash
-   fn add(a, b, c=10) {
-       return a + b + c
+   fn add(a,b,c=10,*d) {
+      return  a + b + c + len(c)
    }
-   echo add(2, 3)  # Outputs 5
+
+   # Equivalent to:
+   fn add(a,b,c=10,*d) {
+      a + b + c + len(c)
+   }
+
+   echo add(2, 3)  # Output: 5
+   echo add(2,3,4, 5)  # Output: 10
    ```
+
 2. **Lambda Expressions**
-   - Defined using `->`. Does not support default parameters or return statements.
-   Lambda will inherit the current environment and run in an isolated environment, not polluting the current environment.
+   - Defined with `->`.
+   Differences from normal functions:
+      + No default parameters or return statement
+      + Supports partial application, returns subsequent lambda
+   Both inherit current environment variables and run in isolated environment.
 
    ```bash
-   let add = x -> y -> x + y
-   ```
-
-3. **Macros**, anonymous macros (valid in the current scope):
-   Macros run in the current environment without environment isolation.
-
-   ```bash
-   x ~> x + 1
+   let add = (x,y) -> x + y
    ```
 
 4. **Function Calls**
-   - Call functions with parameters listed.
+   Differentiating function calls from command execution:
    ```bash
-   add(3,5)
-   add! 3 5
+   # Test case 6: Function-command name conflict
+   fn ls() { echo "My ls" }
+   ls -l                # Executes system command ls
+   ls()                 # Calls function
+   ls! -l               # Using ! suffix, function call syntax sugar
    ```
 
-   **Edge Cases**:
-   - When function names conflict, the new definition will override the old module.
-   - Calling a function with mismatched parameter counts will throw an error.
+   ### Function Call
+   ```bash
+   # Custom function call
+   add(3,5)
+   # Or
+   add! 3 5   # Note: ! suffix required to differentiate from command
+   ```
+
+   ### Command Call
+   ```bash
+   ls -l
+   ```
+
+   ### Built-in Commands
+   All three forms supported:
+   ```bash
+   fmt.red(msg)
+   fmt.red! msg
+   fmt.red msg
+   ```
+
+**Edge Cases**:
+- New function definitions override existing ones with same name
+- Parameter count mismatch throws error:
+`[ERROR] arguments mismatch for function `add`: expected 3, found 1`
 
 ---
 
-## VII. Parameters and Environment Variables
-1. **Command Line Parameters**:
-   - Script parameters accessed via the `argv` list.
+## 7. Error Handling
+
+- **Error Handling**: `?:`
+Statement followed by `?: expr`, where expr can be a lambda accepting an Error object (Map type with `code`, `msg`, and `expr` properties):
+```bash
+6 / 0 ?.    # Ignore error
+6 / 0 ?+    # Print error to stdout
+6 / 0 ??    # Print error to stderr
+6 / 0 ?!    # Use error message as result
+
+let e = x -> echo x.code
+6 /0 ?: e   # Handle error with function/lambda
+```
+
+**Tips**
+Use error handling to provide default values:
+```bash
+let e = x -> 0
+let result = 6 /0 ?: e
+echo result              # Output default: 0
+
+# Equivalent
+let result = 6 /0 ?: 0
+echo result              # Output default: 0
+```
+
+---
+
+## 8. Execution Modes
+
+1. **REPL Interactive Mode**
+   - Interactive user interface with syntax highlighting
+   **Shortcuts & Commands**:
+   - `Tab`: Auto-completion:
+     + First word: matches executable commands
+     + Path-related: triggers path completion
+     + More than 2 words: triggers AI completion
+     _AI requires configuration first_
+   - `Right`: Accept completion suggestions
+   - `Ctrl+D`: EOF
+   - `Ctrl+C`: Cancel operation
+   - Special commands: `cd`, `exit`, `clear`
+
+   **History**: Saved in config directory
+   - `UP`, `DOWN`: Navigate history
+
+2. **Script Parsing Mode**
+   Run script: ```lume ./my.lsh```
+
+3. **Login Shell Mode**
+   Configure environment variables in config file similar to .bashrc
+
+4. **Strict Mode**
+   - Variables must be declared with `$` prefix
+   - Variables must be declared before use
+   - No type conversion allowed
+   - Non-strict mode allows direct variable access without `$`
+
+---
+
+## 9. Parameters and Environment Variables
+
+1. **Command-line Arguments**:
+   - Accessed through `argv` list:
    ```bash
    # Run lumesh script.lsh Alice tom
-   echo argv  # Outputs "[Alice, tom]"
-   echo argv@0  # Outputs "Alice"
+   echo argv  # Output: "[Alice, tom]"
+   echo argv@0  # Output: "Alice"
    ```
+
 2. **Environment Variables**
    ```bash
    PATH             # System environment variable
    HOME             # System environment variable
 
-   env              # Lists all current environment variables
-   IS_LOGIN         # Is it a LOGIN-SHELL
-   IS_INTERACTIVE   # Is it interactive mode
-   IS_STRICT        # Is it strict mode
+   env              # List all environment variables
+   IS_LOGIN         # Is login shell?
+   IS_INTERACTIVE   # Is interactive mode?
+   IS_STRICT        # Is strict mode?
    ```
-
-## VIII. Execution Modes
-
-1. **REPL Interactive Mode**
-   User interactive mode, handling user input and output, with syntax highlighting.
-   **Shortcuts and Commands**:
-   - `Right`: Autocomplete (supports paths and history commands).
-   - `Ctrl+C`: Terminate the current operation.
-   - Special commands: `cd`, `exit`, `clear`.
-
-   **History**: Saved in `~/.lumesh-history`.
-
-2. **Script Parsing Mode**
-   Run scripts: ```lume ./my.lsh```
-
-3. **LOGIN-SHELL Mode**
-   Start shell, should configure system environment variables. Similar to `.bashrc` content, in a config file.
-
-4. **Strict Mode**
-   In strict mode, variables must be declared and cannot be redeclared.
-
-   In non-strict mode, spaces around operators are allowed. Implicit type conversion is permitted.
 
 ---
 
-## IX. Built-in Functions
+## 10. Configuration File
+```bash
+# Login mode config
+if IS_LOGIN {
+    let PATH = "/usr/local/bin:/usr/bin:/bin"
+}
 
-View using the `help builtin` command.
+# Interactive mode config
+if IS_INTERACTIVE {
+    let IS_STRICT = true
+    # let LUME_WELCOME= "Welcome to Lumesh!"
+
+    # Disable direct printing if needed
+    # let LUME_PRINT_DIRECT= False
+
+    # STARSHIP prompt config
+    # let STARSHIP_SHELL =
+
+    # Configure local AI endpoint
+    let LUME_AI_CONFIG = {
+        host: "localhost:11434",
+        complete_url: "/completion",
+        chat_url: "/v1/chat/completions",
+        complete_max_tokens: 10,
+        chat_max_tokens: 100,
+        model: "",
+        system_prompt: "you're a lumesh shell script helper",
+    }
+
+    # Alias config
+    alias join = string.join()
+    alias chars = string.chars
+}
+# else {
+# Script mode config
+# }
+
+# Universal config
+```
+
+## 11. Built-in Functions
+
+Use `help` command to view.
 
 > Console Operations
 + echo
 + print
 + println
++ debug
 
 - input
 - cd
-- prompt
-- incomplete_prompt
+
 `let x = input "your choice:"`
 
 + help
 + exit
-+ quit
 
-> Operations on Expressions
-+ `unbind` to cancel a variable
-+ `eval` to execute the function represented by the literal of the expression
-+ `str` to get the literal of the expression
-+ `report` same as `str`
-
-> Operations on Lists
-- `len` returns the length of a list/dictionary/string
-- `chars` converts a string to a list of single characters
-- `lines` splits a string into a list by lines
-- `insert` inserts into a list
-`insert [1,2,4] 2 3`
-
-• The following built-in functions have been tested and found ineffective:
-- `neg`
-- `add`
-- `sub`
-- `div`
-- `mul`
-- `rem`
-- `range`
-- `remove`
-- `index`
-- `and`
-- `or`
-- `not`
-- `eq`
-- `neq`
-- `lt`
-- `gt`
-- `lte`
-- `gte`
-
-> Help files not listed
 - pwd
 - clear
-- join to convert a list to a string
 
-## Built-in Libraries
+> Expression Operations
++ `eval` Execute expression literal (isolated environment)
++ `exec` Execute in current environment
++ `report` Show expression value
++ `str` Convert to String
++ `int` Convert to Integer
 
-View using the `help lib` command.
+> List Operations
+- `len` Return length of list/dictionary/string
+- `insert` Insert into list
+`insert [1,2,4] 2 3`
 
-When using, reference with `lib_name@fn_name`.
+### Built-in Libraries
 
-For detailed content, please continue reading: [Built-in Libraries](lib.md)
+Example:
+> Time
+- `time.seconds()` Seconds passed today
+- `time.stamp()` Unix timestamp (seconds)
+- `time.stamp-ms()` Unix timestamp (milliseconds)
 
-Through this manual, users can master the core syntax and edge cases of Lumesh. It is recommended to practice with REPL to deepen understanding.
+Use `lib_name@fn_name` to reference.
+
+See [Built-in Lib Library](lib.md) for details.
+
+By following this manual, users can master Lumesh's core syntax and edge cases. Practice in REPL is recommended for better understanding.
