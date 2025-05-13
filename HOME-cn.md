@@ -19,16 +19,14 @@ __a lighting shell__
    * 路径补全
    * 历史命令补全
 
-<div style="display: flex; gap: "15px";">
-    <img src="assets/complete-cmd.png" alt="complete cmd">
-    <img src="assets/complete-path.png" alt="complete path">
-</div>
+| ![complete](assets/complete-cmd.png) | ![complete](assets/complete-path.png) |
+|------------------------|------------------------|
+
 
    * *AI 自动补全*
-   <div style="display: flex; gap: "15px";">
-       <img src="assets/ai.png" alt="complete with ai">
-       <img src="assets/errhint.png" alt="error hint">
-   </div>
+
+| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
+|------------------------|------------------------|
 
 - 细致的错误提示
 

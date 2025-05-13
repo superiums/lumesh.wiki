@@ -19,16 +19,13 @@ __a lighting shell__
  + with path
  + with history
 
-<div style="display: flex; gap: "15px";">
-    <img src="assets/complete-cmd.png" alt="complete cmd" style="display:inline; margin-right:10px;">
-    <img src="assets/complete-path.png" alt="complete path" style="display:inline;">
-</div>
+| ![complete](assets/complete-cmd.png) | ![complete](assets/complete-path.png) |
+|------------------------|------------------------|
 
  + *with AI*
-<div style="display: flex; gap: "15px";">
-    <img src="assets/ai.png" alt="complete with ai" style="display:inline; margin-right:10px;">
-    <img src="assets/errhint.png" alt="error hint" style="display:inline;">
-</div>
+
+| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
+|------------------------|------------------------|
 
 - error hint
 
