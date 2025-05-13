@@ -58,6 +58,10 @@ __a lighting shell__
 
 _其中fish无法成功完成百万次循环_
 
+
+| ![highlight](assets/mem_chart.png) | ![highlight](assets/time_chart.png) |
+|------------------------|------------------------|
+
 ### 语法
 
 语法友好易用。
