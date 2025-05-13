@@ -58,13 +58,6 @@ detailed error error hint. as shown above.
 
 _fish was unable to finish 1,000,000 times circle._
 
-```mermaid
-graph TD;
-    A[柱状图] --> Lume(418)
-    A --> Bash(5237)
-    A --> Dash(4906)
-    A --> Fish(42399)
-```
 
 | ![highlight](assets/mem_chart.png) | ![highlight](assets/time_chart.png) |
 |------------------------|------------------------|
