@@ -20,14 +20,14 @@ __a lighting shell__
  + with history
 
 <div style="display: flex; gap: "15px";">
-    <img src="assets/complete-cmd.png" alt="complete cmd">
-    <img src="assets/complete-path.png" alt="complete path">
+    <img src="assets/complete-cmd.png" alt="complete cmd" style="display:inline; margin-right:10px;">
+    <img src="assets/complete-path.png" alt="complete path" style="display:inline;">
 </div>
 
  + *with AI*
 <div style="display: flex; gap: "15px";">
-    <img src="assets/ai.png" alt="complete with ai">
-    <img src="assets/errhint.png" alt="error hint">
+    <img src="assets/ai.png" alt="complete with ai" style="display:inline; margin-right:10px;">
+    <img src="assets/errhint.png" alt="error hint" style="display:inline;">
 </div>
 
 - error hint
