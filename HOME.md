@@ -1,5 +1,6 @@
+## [中文版wiki 请点这里](HOME-cn.md)
+
 # Lumesh wiki
-# [中文版wiki 请点这里](HOME-cn.md)
 
 __a lighting shell__
 
@@ -58,6 +59,9 @@ detailed error error hint. as shown above.
 
 _fish was unable to finish 1,000,000 times circle._
 
+* test result
+
+_as fish was unable to fishish one million times task, we take the time of its harf task_
 
 | ![highlight](assets/mem_chart.png) | ![highlight](assets/time_chart.png) |
 |------------------------|------------------------|

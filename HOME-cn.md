@@ -1,5 +1,6 @@
+## [wiki in English, click here](HOME.md)
+
 # Lumesh 中文 wiki
-# [wiki in English, click here](HOME.md)
 
 __a lighting shell__
 
@@ -58,7 +59,9 @@ __a lighting shell__
 
 _其中fish无法成功完成百万次循环_
 
+* 测试结果
 
+_由于fish无法完成百万次任务，我们取值它完成一半任务的时间_
 | ![highlight](assets/mem_chart.png) | ![highlight](assets/time_chart.png) |
 |------------------------|------------------------|
 
