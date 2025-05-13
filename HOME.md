@@ -24,8 +24,10 @@ __a lighting shell__
 
  + *with AI*
 
-| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
+|          AI complete          |         error hint           |
 |------------------------|------------------------|
+| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
+
 
 - error hint
 detailed error error hint. as shown above.
@@ -37,18 +39,22 @@ detailed error error hint. as shown above.
 
 ### performance
 
- * memery usage
+* memery usage
 
+|          lume          |         fish           |
+|------------------------|------------------------|
 | ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
+|          bash          |         dash           |
 | ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
+
+
+* loop test
+
+|          lume          |         fish           |
 |------------------------|------------------------|
-
-
- * loop test
-
 | ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
+|          bash          |         dash           |
 | ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
-|------------------------|------------------------|
 
 _fish was unable to finish 1,000,000 times circle._
 

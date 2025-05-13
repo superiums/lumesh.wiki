@@ -25,8 +25,9 @@ __a lighting shell__
 
    * *AI 自动补全*
 
-| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
+|          AI complete          |         error hint           |
 |------------------------|------------------------|
+| ![complete](assets/ai.png) | ![complete](assets/errhint.png) |
 
 - 细致的错误提示
 如上方右图。
@@ -40,16 +41,20 @@ __a lighting shell__
 
  * 内存使用
 
-| ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
-| ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
+|          lume          |         fish           |
 |------------------------|------------------------|
+| ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
+|          bash          |         dash           |
+| ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
 
 
  * 循环测试
 
-| ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
-| ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
+|          lume          |         fish           |
 |------------------------|------------------------|
+| ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
+|          bash          |         dash           |
+| ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
 
 _其中fish无法成功完成百万次循环_
 
