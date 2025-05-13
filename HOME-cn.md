@@ -13,9 +13,6 @@ __a lighting shell__
 
 ## 快速概览
 
-### 语法高亮
-![highlight](assets/highlight.png)
-
 ### 交互
 - 自动补全
    * 可执行命令补全
@@ -34,19 +31,24 @@ __a lighting shell__
 - 细致的错误提示
 如上方右图。
 
+
+### 语法高亮
+
+| ![highlight](assets/highlight0.png) | ![highlight](assets/highlight1.png) |
+|------------------------|------------------------|
 ### 性能
 
  * 内存使用
 
- | ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
- | ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
+| ![mem_lume](assets/mem_lume.png) | ![mem_fish](assets/mem_fish.png) |
+| ![mem_bash](assets/mem_bash.png) | ![mem_dash](assets/mem_dash.png) |
 |------------------------|------------------------|
 
 
  * 循环测试
 
- | ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
- | ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
+| ![time_lume](assets/time_lume.png) | ![time_fish](assets/time_fish.png) |
+| ![time_bash](assets/time_bash.png) | ![time_dash](assets/time_dash.png) |
 |------------------------|------------------------|
 
 _其中fish无法成功完成百万次循环_
